@@ -19,8 +19,8 @@ const Model = {
       exp: ["Kinh nghiệm làm việc","Work experience"], cert: ["Chứng chỉ","Certifications"], contact: ["Liên hệ","Contact"]
     },
     sum: {
-      ba: ["Trainee & Business Intelligence với 1 năm kinh nghiệm UAT, phân tích lỗi và báo cáo dữ liệu trên ứng dụng field-force của Samsung (2.000+ người dùng) tại Smollan Vietnam. Là cầu nối giữa người dùng cuối và đội phát triển offshore tại Ấn Độ, phân loại 20+ vấn đề mỗi tuần, bổ sung test case cho các bản phát hành mới, dùng SQL Server và Excel để kiểm tra độ chính xác dữ liệu và báo cáo tỷ lệ lỗi.",
-           "Trainee & Business Intelligence with 1 year of experience in UAT, defect analysis, and data reporting on Samsung’s field-force application (2,000+ users) at Smollan Vietnam. Acts as the link between end users and an offshore development team in India, triages 20+ issues weekly, adds test cases for new releases, and uses SQL Server and Excel to verify data accuracy and report error rates."],
+      ba: ["Trainee & Business Intelligence với 1 năm kinh nghiệm UAT, phân tích lỗi và báo cáo dữ liệu trên ứng dụng field-force của Samsung (2.000+ người dùng) tại Smollan Vietnam. Là cầu nối giữa người dùng cuối và đội phát triển offshore tại Ấn Độ, phân loại 20 vấn đề mỗi tuần, bổ sung test case cho các bản phát hành mới, dùng SQL Server và Excel để kiểm tra độ chính xác dữ liệu và báo cáo tỷ lệ lỗi.",
+           "Trainee & Business Intelligence with 1 year of experience in UAT, defect analysis, and data reporting on Samsung’s field-force application (2,000+ users) at Smollan Vietnam. Acts as the link between end users and an offshore development team in India, triages 20 issues weekly, adds test cases for new releases, and uses SQL Server and Excel to verify data accuracy and report error rates."],
       tester: ["Tester entry-level với hơn 1 năm kinh nghiệm UAT và báo cáo lỗi trên ứng dụng field-force của dự án Samsung tại Smollan Vietnam (2.000+ người dùng). Tái hiện và ghi nhận lỗi cho đội phát triển offshore tại Ấn Độ, viết test case cho các bản phát hành tính năng mới, dùng SQL Server để kiểm tra độ chính xác dữ liệu. Đang tìm vị trí Intern Tester để phát triển theo hướng QA bài bản.",
            "Entry-level tester with 1+ year of hands-on UAT and defect reporting experience on a field-force application for the Samsung project at Smollan Vietnam, used by 2,000+ users. Reproduced and documented defects for an offshore development team in India, wrote test cases for new feature releases, and used SQL Server to verify data accuracy. Seeking an Intern Tester role to grow into structured QA practice."]
     },
@@ -29,20 +29,18 @@ const Model = {
       tester: [["Testing",["UAT","Test Case Design","Defect Reproduction","Bug Triage"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["Google Sheets","Google Calendar","FileZilla (FTP)"]]]
     },
     b: {
-      triage: ["Phân loại 20+ vấn đề mỗi tuần từ 2.000+ người dùng hiện trường, tách lỗi do người dùng khỏi lỗi thực sự của ứng dụng, duy trì tỷ lệ xử lý trong ngày trên 98%.","Triaged 20+ issues per week from 2,000+ field users, separating user errors from genuine application defects, and maintained a 98%+ same-day resolution rate."],
-      triageT: ["Phân loại và hướng dẫn 20 vấn đề mỗi tuần, duy trì tỷ lệ xử lý trong ngày trên 98%, tách lỗi do người dùng khỏi lỗi thực sự của ứng dụng.","Triaged and guided 20 issues per week and kept a 98%+ same-day resolution rate, separating user errors from genuine application defects."],
-      repro: ["Tái hiện các lỗi ứng dụng do 2.000+ người dùng hiện trường báo cáo và ghi nhận lại cho đội phát triển offshore tại Ấn Độ.","Reproduced application defects reported by 2,000+ field users and documented them for the offshore development team in India."],
-      uat: ["Kiểm thử tính năng mới trong giai đoạn UAT và bổ sung test case còn thiếu mỗi khi bản phát hành có chức năng mới.","Tested new features during UAT and added missing test cases whenever a release introduced new functionality."],
-      sql: ["Kiểm tra độ chính xác dữ liệu bằng truy vấn SQL Server để tìm bản ghi sai và thiếu; báo cáo tỷ lệ lỗi hằng tuần bằng Excel PivotTable.","Verified data accuracy with SQL Server queries to isolate inaccurate and missing records; reported weekly error rates via Excel PivotTables."],
-      guide: ["Viết tài liệu hướng dẫn người dùng và onboard nhân sự mới, giảm 20% lỗi lặp lại.","Wrote user guides and onboarded new staff, cutting recurring errors by 20%."],
-      kpi: ["Kiểm tra tính đầy đủ của file KPI import trước khi tải lên hằng tháng qua FTP.","Checked KPI import files for completeness before loading them monthly via FTP."],
-      kpiT: ["Kiểm tra tính đầy đủ của file KPI import trước khi tải lên hai lần mỗi tháng qua FTP (FileZilla).","Checked KPI import files for completeness before loading them twice monthly via FTP (FileZilla)."]
+      s1: ["Tái hiện các lỗi ứng dụng do người dùng thực tế ngoài thị trường báo cáo, rồi ghi nhận lại cho đội phát triển offshore tại Ấn Độ.","Reproduced application defects reported by real users in the field and documented them for the offshore development team in India."],
+      s2: ["Kiểm thử các tính năng mới ở giai đoạn UAT, đồng thời bổ sung những test case còn thiếu mỗi khi có phiên bản mới ra mắt.","Tested new features during UAT and added missing test cases whenever a new version was released."],
+      s3: ["Truy vấn SQL Server để kiểm tra độ chính xác của dữ liệu, tìm ra các bản ghi sai hoặc thiếu trong rawdata; báo cáo tỷ lệ lỗi hằng tuần bằng Excel PivotTable.","Verified data accuracy with SQL Server queries to find inaccurate and missing records in the raw data, and reported weekly error rates with Excel PivotTables."],
+      s4: ["Phân loại và hướng dẫn giải quyết 20 vấn đề mỗi tuần, tách bạch lỗi do người dùng với lỗi thực sự của ứng dụng; duy trì tỷ lệ hoàn thành yêu cầu trong ngày trên 98%.","Triaged and guided the resolution of 20 issues per week, separating user errors from genuine application defects, and kept a same-day request completion rate above 98%."],
+      s5: ["Biên soạn tài liệu hướng dẫn người dùng và onboard nhân sự mới, giúp giảm các lỗi lặp lại trong nhóm nhân viên mới.","Wrote user guides and onboarded new staff, reducing recurring errors among new employees."],
+      s6: ["Kiểm tra tính đầy đủ của file KPI import và master file trước khi tải lên hai lần mỗi tháng qua FTP (FileZilla).","Checked KPI import files and master files for completeness before uploading them twice a month via FTP (FileZilla)."]
     },
-    smollan: { ba: ["triage","repro","uat","sql","guide","kpi"], tester: ["repro","uat","sql","triageT","guide","kpiT"] },
+    smollan: { ba: ["s1","s2","s3","s4","s5","s6"], tester: ["s1","s2","s3","s4","s5","s6"] },
     ezcon: [
-      ["Đóng góp ~10% phạm vi dự án ứng dụng ví tiền mã hóa","Contributed ~10% of project scope on a cryptocurrency wallet application"],
-      ["Xây dựng website giới thiệu sản phẩm trên nền tảng .NET","Built a product introduction website on the .NET framework"],
-      ["Theo dõi công việc và deadline cho nhóm 4 người bằng Google Sheets, Google Calendar.","Tracked tasks and deadlines for a 4-person team using Google Sheets, Google Calendar."]
+      ["Đóng góp 10% khối lượng công việc cho ứng dụng ví tiền điện tử trong một dự án thực tế.","Contributed 10% of the workload on a cryptocurrency wallet application in a real-world project."],
+      ["Xây dựng website giới thiệu sản phẩm trên nền tảng .NET Framework.","Built a product introduction website with the .NET Framework."],
+      ["Theo dõi tiến độ dự án bằng Google Sheets và Google Calendar.","Tracked project progress using Google Sheets and Google Calendar."]
     ]
   },
   // Chuyển state hiện tại thành dữ liệu đã dịch, sẵn sàng cho View
