@@ -2,14 +2,14 @@
 const View = {
   $: s => document.querySelector(s),
   seg(items, cur, attr) {
-    return '<div class="seg">' + items.map(([k, l]) => `<button data-${attr}="${k}"${k === cur ? ' class="on"' : ""}>${l}</button>`).join("") + "</div>";
+    return '<div class="seg">' + items.map(([k, l, s]) => `<button data-${attr}="${k}"${k === cur ? ' class="on"' : ""}><span class="f">${l}</span><span class="s">${s || l}</span></button>`).join("") + "</div>";
   },
   render(m) {
     const u = m.ui, c = m.contact, ok = !!m.photo;
     document.documentElement.lang = m.lang;
     document.title = m.name + " – " + m.title;
     this.$("#hdr").innerHTML =
-      '<a class="logo" href="#" data-go="home"><i>W</i>ILLIAM</a>' +
+      '<a class="logo" href="#" data-go="home"><img src="assets/logo.png" alt="W">ILLIAM</a>' +
       '<nav class="links">' + m.nav.map(n => `<a href="#" data-go="${n[0]}">${n[1]}</a>`).join("") + "</nav>" +
       '<div class="tg">' + (CONFIG.lockRole ? "" : this.seg(m.roles, m.role, "role")) + this.seg(m.langs, m.lang, "lang") + "</div>";
     const row = (k, v) => `<div class="rw"><b>${k}</b><span>${v}</span></div>`;

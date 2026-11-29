@@ -8,14 +8,14 @@ const Model = {
   data: {
     name: "Huỳnh Thanh Thuận",
     contact: { phone: "0392 258 823", email: "thanhthuan.dev@gmail.com" },
-    nav: [["home","Trang chủ","Home"],["summary","Tóm tắt","Summary"],["skills","Kỹ năng","Skills"],["exp","Kinh nghiệm","Experience"],["edu","Học vấn","Education"],["contact","Liên hệ","Contact"]],
-    roles: [["ba","Business Analyst"],["tester","Manual Tester"]],
-    langs: [["vi","Tiếng Việt"],["en","English"]],
+    nav: [["home","Trang chủ","Home"],["summary","Tóm tắt kinh nghiệm","Experience summary"],["skills","Kỹ năng","Skills"],["exp","Kinh nghiệm","Experience"],["edu","Học vấn","Education"],["contact","Liên hệ","Contact"]],
+    roles: [["ba","Business Analyst","BA"],["tester","Manual Tester","Tester"]],
+    langs: [["vi","Tiếng Việt","VI"],["en","English","EN"]],
     title: { ba: "Business Analyst", tester: "Manual Tester" },
     ui: {
       hi: ["Xin chào!","Hi!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
       phone: ["Điện thoại","Phone"], mail: ["E-mail","E-mail"], edu: ["Học vấn","Education"],
-      city: ["TP. Hồ Chí Minh","Ho Chi Minh City"], summary: ["Tóm tắt","Summary"], skills: ["Kỹ năng chính","Key skills"],
+      city: ["TP. Hồ Chí Minh","Ho Chi Minh City"], summary: ["Tóm tắt kinh nghiệm","Experience summary"], skills: ["Kỹ năng chính","Key skills"],
       exp: ["Kinh nghiệm làm việc","Work experience"], cert: ["Chứng chỉ","Certifications"], contact: ["Liên hệ","Contact"]
     },
     sum: {
