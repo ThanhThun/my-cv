@@ -1,17 +1,18 @@
 /* ============ VIEW: chỉ render DOM và bắt sự kiện ============ */
 const View = {
   $: s => document.querySelector(s),
-  seg(items, cur, attr) {
-    return '<div class="seg">' + items.map(([k, l]) => `<button data-${attr}="${k}"${k === cur ? ' class="on"' : ""}>${l}</button>`).join("") + "</div>";
+  seg(items, cur, attr, cls) {
+    return '<div class="seg' + (cls ? " " + cls : "") + '">' + items.map(([k, l, s]) => `<button data-${attr}="${k}"${k === cur ? ' class="on"' : ""}><span class="f">${l}</span><span class="s">${s || l}</span></button>`).join("") + "</div>";
   },
   render(m) {
     const u = m.ui, c = m.contact, ok = !!m.photo;
     document.documentElement.lang = m.lang;
     document.title = m.name + " – " + m.title;
     this.$("#hdr").innerHTML =
-      '<a class="logo" href="#" data-go="home"><i>W</i>ILLIAM</a>' +
-      '<nav class="links">' + m.nav.map(n => `<a href="#" data-go="${n[0]}">${n[1]}</a>`).join("") + "</nav>" +
-      '<div class="tg">' + (CONFIG.lockRole ? "" : this.seg(m.roles, m.role, "role")) + this.seg(m.langs, m.lang, "lang") + "</div>";
+      '<a class="logo" href="#" data-go="home"><img src="assets/logo.png" alt="W">ILLIAM</a>' +
+      '<nav class="links">' + (CONFIG.lockRole ? "" : '<div class="mrole">' + this.seg(m.roles, m.role, "role") + "</div>") + m.nav.map(n => `<a href="#" data-go="${n[0]}">${n[1]}</a>`).join("") + "</nav>" +
+      '<div class="tg">' + (CONFIG.lockRole ? "" : this.seg(m.roles, m.role, "role", "dsk")) + this.seg(m.langs, m.lang, "lang") + "</div>" +
+      '<button class="burger" data-menu="1" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>';
     const row = (k, v) => `<div class="rw"><b>${k}</b><span>${v}</span></div>`;
     this.$("#app").innerHTML =
       '<section class="hero" id="home">' + (ok ? `<img class="bg" alt="" src="${m.photo}">` : "") +
@@ -31,6 +32,11 @@ const View = {
       `<section class="sec" id="contact"><h2>${u.contact}</h2><a class="cb" href="mailto:${c.email}">${c.email}</a><a class="cb" href="tel:${c.phone.replace(/ /g, "")}">${c.phone}</a></section>` +
       `<footer>© 2026 ${m.name}</footer>`;
   },
+  setMenu(open) {
+    const nav = this.$(".nav"), b = this.$(".burger");
+    if (nav) nav.classList.toggle("open", open);
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  },
   highlight(id) {
     document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.dataset.go === id));
     const bar = this.$(".links"), on = this.$(".links a.on");
@@ -42,11 +48,11 @@ const View = {
   scrollTo(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth" }); },
   bind(h) {
     document.addEventListener("click", e => {
-      const b = e.target.closest("[data-role],[data-lang],[data-go]");
+      const b = e.target.closest("[data-role],[data-lang],[data-go],[data-menu]");
       if (!b) return;
       e.preventDefault();
       const d = b.dataset;
-      if (d.role) h.role(d.role); else if (d.lang) h.lang(d.lang); else h.go(d.go);
+      if (d.role) h.role(d.role); else if (d.lang) h.lang(d.lang); else if (d.menu) h.menu(); else h.go(d.go);
     });
   }
 };

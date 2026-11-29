@@ -6,6 +6,9 @@ const Controller = {
     if (h[1] === "vi" || h[1] === "en") s.lang = h[1];
     return s;
   },
+  open: false,
+  // Menu mobile: Controller giữ trạng thái, View chỉ đổi giao diện
+  toggleMenu(force) { this.open = force === undefined ? !this.open : force; View.setMenu(this.open); },
   cur: "",
   // Scroll-spy: xác định section đang hiển thị và báo View đổi mục nav
   tick() {
@@ -24,9 +27,10 @@ const Controller = {
     Model.set(n);
   },
   init() {
-    Model.subscribe(() => { View.render(Model.vm()); this.cur = ""; this.tick(); });
+    Model.subscribe(() => { View.render(Model.vm()); this.cur = ""; this.open = false; this.tick(); });
     addEventListener("scroll", () => this.tick(), { passive: true });
-    View.bind({ role: r => this.update({ role: r }), lang: l => this.update({ lang: l }), go: id => View.scrollTo(id) });
+    View.bind({ role: r => this.update({ role: r }), lang: l => this.update({ lang: l }), go: id => { View.scrollTo(id); this.toggleMenu(false); }, menu: () => this.toggleMenu() });
+    addEventListener("click", e => { if (this.open && !e.target.closest(".nav")) this.toggleMenu(false); });
     addEventListener("hashchange", () => this.update(this.parse(), true));
     Model.set(this.parse());
   }
