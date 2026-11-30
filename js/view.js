@@ -56,14 +56,16 @@ const View = {
   },
   svg(k) { return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`; },
   // Một bước trong sơ đồ + dãy bước nối bằng mũi tên
-  step(s, cls) { return `<div class="st${cls ? " " + cls : ""}"><span class="si">${this.svg(s.ic)}</span><span><b>${s.t}</b><small>${s.s}</small></span></div>`; },
+  step(s, cls) { return `<div class="st${cls ? " " + cls : ""}"><span class="si">${this.svg(s.ic)}</span><span class="tx"><b>${s.t}</b><small>${s.s}</small></span></div>`; },
   chain(steps, cls) { return steps.map(s => this.step(s, cls)).join('<i class="ar"></i>'); },
   // Khối "luồng công việc trực quan" cho từng công ty
   visual(v) {
     const head = (k, t) => `<div class="vh"><span class="ic">${this.svg(k)}</span>${t}</div>`, f = v.flow, ar = '<i class="ar"></i>';
-    const apps = v.app.apps.length ? '<div class="apps">' + v.app.apps.map(a =>
-      `<div class="apc"><div class="aph">${a.img ? `<img src="${a.img}" alt="${a.name}">` : `<span class="ai">${this.svg(a.ic)}</span>`}<div><b>${a.name}</b><small>${a.sub}</small></div></div>` +
-      (a.items.length ? "<ul>" + a.items.map(i => `<li>${i}</li>`).join("") + "</ul>" : "") + "</div>").join("") + "</div>" : "";
+    // Ứng dụng: thẻ trái liệt kê các app (icon + tên + mô tả), thẻ phải là mô tả + tính năng
+    const feat = v.app.apps.find(a => a.items.length);
+    const apps = v.app.apps.length ? '<div class="apps"><div class="apc apl">' + v.app.apps.map(a =>
+      `<div class="aph">${a.img ? `<img src="${a.img}" alt="${a.name}">` : `<span class="ai">${this.svg(a.ic)}</span>`}<div><b>${a.name}</b><small>${a.sub}</small></div></div>`).join("") + "</div>" +
+      (feat ? `<div class="apc apr"><p class="app">${feat.lead || feat.sub}</p><ul>${feat.items.map(i => `<li>${i}</li>`).join("")}</ul></div>` : "") + "</div>" : "";
     const flow = f.list
       ? '<ol class="flow">' + f.list.map(s => `<li><b>${s.t}</b><small>${s.s}</small></li>`).join("") + "</ol>"
       : '<div class="wf">' + this.chain(f.main) + ar + this.step(f.dec, "dec") + ar +
