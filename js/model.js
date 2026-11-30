@@ -37,7 +37,7 @@ const Model = {
                   "The Samsung project runs on two applications, SMART and S-Field, serving 2,000+ field staff who manage and report their daily activities; operational data from the field is fed into the BI management system."],
           apps: [
             { name: "SMART", img: "assets/smart-icon.png", sub: ["Smollan SMART trên App Store","Smollan SMART on the App Store"], items: [] },
-            { name: "S-Field", ic: "phone", sub: ["Ứng dụng webapp/apk file trên android","Web app / APK application for Android"], intro: ["Dùng để chấm công và hoàn thành KPI, với các tính năng:","Used for attendance and KPI completion, with features such as:"], items: [
+            { name: "S-Field", ic: "phone", sub: ["Ứng dụng webapp/apk file trên android","Web app / APK application for Android"], lead: ["Dùng để chấm công và hoàn thành KPI, với các tính năng:","Used for attendance and KPI completion, with features such as:"], items: [
               ["Check in / check out tại mỗi cửa hàng viếng thăm.","Check in / check out at every store visited."],
               ["Chấm KPI cho nhân viên bán hàng và các cấp cao hơn (doanh số, KPI về POSM, RDU...) dựa trên bộ câu hỏi thay đổi theo tháng.","Score KPIs for sales staff and higher levels (sales figures, POSM, RDU, etc.) using question sets that change every month."],
               ["Thực hiện các tác vụ xin nghỉ phép ở từng cấp.","Handle leave-request tasks at each level."]] }
@@ -116,7 +116,7 @@ const Model = {
       : { list: f.list.map(st) };
     return {
       t, flow,
-      app: { intro: p(v.app.intro), apps: v.app.apps.map(a => ({ name: a.name, img: a.img, ic: a.ic, sub: p(a.sub), intro: a.intro ? p(a.intro) : "", items: a.items.map(p) })) },
+            app: { intro: p(v.app.intro), apps: v.app.apps.map(a => ({ name: a.name, img: a.img, ic: a.ic, sub: p(a.sub), lead: a.lead ? p(a.lead) : "", items: a.items.map(p) })) },
       groups: v.groups.map(g => ({ icons: g.icons, tag: p(g.tag), title: p(g.title), items: g.items.map(p) })),
       ach: v.ach.map(a => ({ big: p(a.big), text: p(a.text) }))
     };
