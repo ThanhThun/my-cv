@@ -8,19 +8,19 @@ const Model = {
   data: {
     name: "Huỳnh Thanh Thuận",
     contact: { phone: "0392 258 823", email: "thanhthuan.dev@gmail.com" },
-    nav: [["home","Trang chủ","Home"],["summary","Tóm tắt kinh nghiệm","Experience summary"],["skills","Kỹ năng","Skills"],["exp","Kinh nghiệm","Experience"],["edu","Học vấn","Education"],["contact","Liên hệ","Contact"]],
+    nav: [["home","Trang chủ","Home"],["summary","Tóm tắt kinh nghiệm","Professional summary"],["skills","Kỹ năng","Skills"],["exp","Kinh nghiệm","Experience"],["edu","Học vấn","Education"],["contact","Liên hệ","Contact"]],
     roles: [["ba","Business Analyst","BA"],["tester","Manual Tester","Tester"]],
     langs: [["vi","Tiếng Việt","VI"],["en","English","EN"]],
     title: { ba: "Business Analyst", tester: "Manual Tester" },
     ui: {
-      hi: ["Xin chào!","Hi!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
+      hi: ["Xin chào! Tôi đang tìm cơ hội ","Have a nice day!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
       phone: ["Điện thoại","Phone"], mail: ["E-mail","E-mail"], edu: ["Học vấn","Education"],
-      city: ["TP. Hồ Chí Minh","Ho Chi Minh City"], summary: ["Tóm tắt kinh nghiệm","Experience summary"], skills: ["Kỹ năng chính","Key skills"],
+      city: ["TP. Hồ Chí Minh","Ho Chi Minh City"], summary: ["Tóm tắt kinh nghiệm","Professional summary"], skills: ["Kỹ năng chuyên môn","Key skills"],
       exp: ["Kinh nghiệm làm việc","Work experience"], cert: ["Chứng chỉ","Certifications"], contact: ["Liên hệ","Contact"]
     },
     sum: {
-      ba: ["Trainee & Business Intelligence với 1 năm kinh nghiệm UAT, phân tích lỗi và báo cáo dữ liệu trên ứng dụng field-force của Samsung (2.000+ người dùng) tại Smollan Vietnam. Là cầu nối giữa người dùng cuối và đội phát triển offshore tại Ấn Độ, phân loại 20 vấn đề mỗi tuần, bổ sung test case cho các bản phát hành mới, dùng SQL Server và Excel để kiểm tra độ chính xác dữ liệu và báo cáo tỷ lệ lỗi.",
-           "Trainee & Business Intelligence with 1 year of experience in UAT, defect analysis, and data reporting on Samsung’s field-force application (2,000+ users) at Smollan Vietnam. Acts as the link between end users and an offshore development team in India, triages 20 issues weekly, adds test cases for new releases, and uses SQL Server and Excel to verify data accuracy and report error rates."],
+      ba: ["Tôi là một Trainee Business Intelligence với 1 năm kinh nghiệm UAT, phân tích lỗi và báo cáo dữ liệu trên ứng dụng field-force của Samsung (2.000+ người dùng) tại Smollan Vietnam. Là cầu nối giữa người dùng cuối và đội phát triển offshore tại Ấn Độ, phân loại 20 vấn đề mỗi tuần, bổ sung test case cho các bản phát hành mới, dùng SQL Server và Excel để kiểm tra độ chính xác dữ liệu và báo cáo tỷ lệ lỗi. Hiện tại đang tìm kiếm cơ hội phát triển lâu dài trong nghành công nghệ.",
+           "I am a Trainee Business Intelligence professional with 1 year of experience in UAT, defect analysis, and data reporting for Samsung’s field-force application (2,000+ users) at Smollan Vietnam. I act as the liaison between end users and an offshore development team in India, triage approximately 20 issues weekly, develop test cases for new releases, and use SQL Server and Excel to verify data accuracy and report error rates. I am currently seeking a long-term career opportunity in the technology industry to further develop my skills and expertise."],
       tester: ["Tester entry-level với hơn 1 năm kinh nghiệm UAT và báo cáo lỗi trên ứng dụng field-force của dự án Samsung tại Smollan Vietnam (2.000+ người dùng). Tái hiện và ghi nhận lỗi cho đội phát triển offshore tại Ấn Độ, viết test case cho các bản phát hành tính năng mới, dùng SQL Server để kiểm tra độ chính xác dữ liệu. Đang tìm vị trí Intern Tester để phát triển theo hướng QA bài bản.",
            "Entry-level tester with 1+ year of hands-on UAT and defect reporting experience on a field-force application for the Samsung project at Smollan Vietnam, used by 2,000+ users. Reproduced and documented defects for an offshore development team in India, wrote test cases for new feature releases, and used SQL Server to verify data accuracy. Seeking an Intern Tester role to grow into structured QA practice."]
     },
