@@ -28,20 +28,98 @@ const Model = {
       ba: [["Testing",["UAT","Test Case Design","Root Cause Analysis","Stakeholder Communication"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["MS & Google Tools","Git","Postman","FileZilla (FTP)"]]],
       tester: [["Testing",["UAT","Test Case Design","Defect Reproduction","Bug Triage"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["Google Sheets","Google Calendar","FileZilla (FTP)"]]]
     },
-    b: {
-      s1: ["Tái hiện các lỗi ứng dụng do người dùng thực tế ngoài thị trường báo cáo, rồi ghi nhận lại cho đội phát triển offshore tại Ấn Độ.","Reproduced application defects reported by real users in the field and documented them for the offshore development team in India."],
-      s2: ["Kiểm thử các tính năng mới ở giai đoạn UAT, đồng thời bổ sung những test case còn thiếu mỗi khi có phiên bản mới ra mắt.","Tested new features during UAT and added missing test cases whenever a new version was released."],
-      s3: ["Truy vấn SQL Server để kiểm tra độ chính xác của dữ liệu, tìm ra các bản ghi sai hoặc thiếu trong rawdata; báo cáo tỷ lệ lỗi hằng tuần bằng Excel PivotTable.","Verified data accuracy with SQL Server queries to find inaccurate and missing records in the raw data, and reported weekly error rates with Excel PivotTables."],
-      s4: ["Phân loại và hướng dẫn giải quyết 20 vấn đề mỗi tuần, tách bạch lỗi do người dùng với lỗi thực sự của ứng dụng; duy trì tỷ lệ hoàn thành yêu cầu trong ngày trên 98%.","Triaged and guided the resolution of 20 issues per week, separating user errors from genuine application defects, and kept a same-day request completion rate above 98%."],
-      s5: ["Biên soạn tài liệu hướng dẫn người dùng và onboard nhân sự mới, giúp giảm các lỗi lặp lại trong nhóm nhân viên mới.","Wrote user guides and onboarded new staff, reducing recurring errors among new employees."],
-      s6: ["Kiểm tra tính đầy đủ của file KPI import và master file trước khi tải lên hai lần mỗi tháng qua FTP (FileZilla).","Checked KPI import files and master files for completeness before uploading them twice a month via FTP (FileZilla)."]
-    },
-    smollan: { ba: ["s1","s2","s3","s4","s5","s6"], tester: ["s1","s2","s3","s4","s5","s6"] },
-    ezcon: [
-      ["Đóng góp 10% khối lượng công việc cho ứng dụng ví tiền điện tử trong một dự án thực tế.","Contributed 10% of the workload on a cryptocurrency wallet application in a real-world project."],
-      ["Xây dựng website giới thiệu sản phẩm trên nền tảng .NET Framework.","Built a product introduction website with the .NET Framework."],
-      ["Theo dõi tiến độ dự án bằng Google Sheets và Google Calendar.","Tracked project progress using Google Sheets and Google Calendar."]
-    ]
+    // "Luồng công việc trực quan" cho từng công ty (Application / Workflows / Technical Skills / Achievements)
+    vx: {
+      smollan: {
+        t: { app: ["Ứng dụng","Application"], flow: ["Luồng công việc","Workflows"], skills: ["Kỹ năng chuyên môn","Technical Skills"], ach: ["Thành tích nổi bật","Achievements"] },
+        app: {
+          intro: ["Dự án Samsung vận hành trên hai ứng dụng SMART và S-Field, phục vụ hơn 2.000 nhân viên thị trường quản lý và báo cáo hoạt động hằng ngày; dữ liệu vận hành từ thực địa được đưa về hệ thống quản trị BI.",
+                  "The Samsung project runs on two applications, SMART and S-Field, serving 2,000+ field staff who manage and report their daily activities; operational data from the field is fed into the BI management system."],
+          apps: [
+            { name: "SMART", img: "assets/smart-icon.png", sub: ["Smollan SMART trên App Store","Smollan SMART on the App Store"], items: [] },
+            { name: "S-Field", ic: "phone", sub: ["Ứng dụng webapp/apk file trên android","Web app / APK application for Android"], intro: ["Dùng để chấm công và hoàn thành KPI, với các tính năng:","Used for attendance and KPI completion, with features such as:"], items: [
+              ["Check in / check out tại mỗi cửa hàng viếng thăm.","Check in / check out at every store visited."],
+              ["Chấm KPI cho nhân viên bán hàng và các cấp cao hơn (doanh số, KPI về POSM, RDU...) dựa trên bộ câu hỏi thay đổi theo tháng.","Score KPIs for sales staff and higher levels (sales figures, POSM, RDU, etc.) using question sets that change every month."],
+              ["Thực hiện các tác vụ xin nghỉ phép ở từng cấp.","Handle leave-request tasks at each level."]] }
+          ]
+        },
+        flow: {
+          main: [
+            { ic: "people", t: ["Lỗi lúc sử dụng","Issue reported"], s: ["người dùng báo lỗi qua WhatsApp","via WhatsApp"] },
+            { ic: "user", t: ["Tiếp nhận","Receive & review"], s: ["kiểm tra chi tiết sự cố","issue details"] },
+            { ic: "code", t: ["Tái hiện lỗi","Reproduce issue"], s: ["xác minh vấn đề","verify the problem"] }
+          ],
+          dec: { ic: "help", t: ["Phân loại","Classify issue"], s: ["sự cố thuộc loại nào?","type of issue?"] },
+          sys: { pill: ["Lỗi hệ thống","System issue"], steps: [
+            { ic: "people", t: ["Thông báo đến dev","Escalate to dev team"], s: ["chi tiết lỗi - tái hiện - cần thay đổi","details - reproduced - need to fix"] },
+            { ic: "bell", t: ["Thông báo","Notify user"], s: ["cập nhật cho người dùng và chờ sửa lỗi","wait for fix"] },
+            { ic: "search", t: ["Kiểm tra bản sửa","Verify the fix"], s: ["xác nhận đã sửa lỗi ","test & confirm the resolution"] }] },
+          usr: { pill: ["Lỗi người dùng","User issue"], steps: [
+            { ic: "book", t: ["Hướng dẫn người dùng","Guide user"], s: ["đưa ra cách xử lý","provide a solution"] },
+            { ic: "book", t: ["Ghi chú","Take note"], s: ["xây dựng tài liệu hướng dẫn","provide a solution from guideline"] }] },
+          end: { ic: "check", t: ["Thông báo và đóng sự cố","Notify user & close issue"], s: ["thông báo cho người dùng và đóng yêu ","confirm resolution and close ticket"] }
+        },
+        groups: [
+          { icons: ["db","sheet"], tag: ["SQL Server · Excel","SQL Server · Excel"], title: ["SQL & Excel","SQL & Excel"], items: [
+            ["Truy vấn SQL Server để kiểm tra độ chính xác và phát hiện lỗi trong rawdata.","Queried SQL Server to check accuracy and detect errors in the raw data."],
+            ["Lập báo cáo tỷ lệ lỗi hằng tuần bằng Excel PivotTable.","Built weekly error-rate reports with Excel PivotTables."],
+            ["Kiểm tra tính đầy đủ của file KPI và master file trước khi tải lên qua FTP (FileZilla).","Checked KPI and master files for completeness before uploading via FTP (FileZilla)."]] },
+          { icons: ["shield"], tag: ["UAT / Testing","UAT / Testing"], title: ["UAT & Testing","UAT & Testing"], items: [
+            ["Tái hiện lỗi từ thị trường, ghi nhận và chuyển tiếp cho đội offshore tại Ấn Độ.","Reproduced field defects, documented them, and forwarded them to the offshore team in India."],
+            ["Kiểm thử các tính năng mới ở giai đoạn UAT.","Tested new features during UAT."],
+            ["Bổ sung các test case còn thiếu cho mỗi phiên bản mới.","Added missing test cases for each new version."]] },
+          { icons: ["headset"], tag: ["Vận hành","Operations"], title: ["Hỗ trợ & Vận hành","Support & Operations"], items: [
+            ["Phân loại và hướng dẫn giải quyết các vấn đề phát sinh.","Triaged issues and guided their resolution."],
+            ["Tách bạch lỗi do người dùng với lỗi thực sự của hệ thống.","Separated user errors from genuine system defects."],
+            ["Biên soạn tài liệu hướng dẫn và onboard nhân sự mới để giảm lỗi lặp lại.","Wrote guides and onboarded new staff to reduce recurring errors."]] }
+        ],
+        ach: [
+          { big: ["Tỉ lệ hoàn thành","Perfomance 98%+"], text: ["Duy trì tỷ lệ hoàn thành yêu cầu trong ngày trên 98%.","Kept the same-day request completion rate above 98%."] },
+          { big: ["Hoàn thành >20 yêu cầu/tuần","Completed >20 requests/week"], text: ["Phân loại, hướng dẫn và xử lý các sự cố phát sinh mỗi tuần.","Triaged, guided, and resolved the issues that came up each week."] },
+          { big: ["Onboard & Tài liệu","Onboarding & Docs"], text: ["Chuẩn hóa tài liệu và quy trình cho nhân sự mới, giúp giảm các lỗi lặp lại.","Standardized guides and onboarding for new staff, reducing recurring errors."] }
+        ]
+      },
+      ezcon: {
+        t: { app: ["Ứng dụng","Application"], flow: ["Luồng công việc","Workflows"], skills: ["Kỹ năng chuyên môn","Technical Skills"], ach: ["Thành tích nổi bật","Achievements"] },
+        app: {
+          intro: ["JW Coin – Ton Meme: ứng dụng ví tiền điện tử trong một dự án thực tế, tham gia ở vị trí Intern Business Analyst.",
+                  "JW Coin – Ton Meme: a cryptocurrency wallet application built in a real-world project, joined as an Intern Business Analyst."],
+          apps: []
+        },
+        flow: { list: [
+          { ic: "wallet", t: ["Ứng dụng ví tiền điện tử","Wallet application"], s: ["đảm nhận 10% khối lượng công việc","10% of the workload"] },
+          { ic: "globe", t: ["Website giới thiệu sản phẩm","Product introduction website"], s: [".NET Framework",".NET Framework"] },
+          { ic: "calendar", t: ["Theo dõi tiến độ","Progress tracking"], s: ["Google Sheets · Google Calendar","Google Sheets · Google Calendar"] }
+        ] },
+        groups: [
+          { icons: ["wallet"], tag: ["Ví tiền điện tử","Crypto wallet"], title: ["Ứng dụng ví tiền điện tử","Cryptocurrency wallet application"], items: [
+            ["Đóng góp 10% khối lượng công việc cho ứng dụng trong một dự án thực tế.","Contributed 10% of the workload on the application in a real-world project."]] },
+          { icons: ["globe","code"], tag: [".NET Framework",".NET Framework"], title: ["Website giới thiệu sản phẩm","Product introduction website"], items: [
+            ["Xây dựng website giới thiệu sản phẩm trên nền tảng .NET Framework.","Built a product introduction website on the .NET Framework."]] },
+          { icons: ["sheet","calendar"], tag: ["Google Sheets · Calendar","Google Sheets · Calendar"], title: ["Quản lý tiến độ","Progress tracking"], items: [
+            ["Theo dõi tiến độ dự án bằng Google Sheets và Google Calendar.","Tracked project progress using Google Sheets and Google Calendar."]] }
+        ],
+        ach: [
+          { big: ["10%","10%"], text: ["Khối lượng công việc đóng góp cho ứng dụng ví tiền điện tử.","Share of the workload contributed to the cryptocurrency wallet application."] },
+          { big: ["Dự án thực tế","Real-world project"], text: ["Tham gia xây dựng ứng dụng ví tiền điện tử ở vai trò Intern Business Analyst.","Took part in building the cryptocurrency wallet application as an Intern Business Analyst."] }
+        ]
+      }
+    }
+  },
+  // Dữ liệu "luồng công việc trực quan" đã dịch theo ngôn ngữ hiện tại
+  visual(key, i) {
+    const v = this.data.vx[key], p = a => a[i], t = {};
+    for (const k in v.t) t[k] = p(v.t[k]);
+    const st = o => ({ ic: o.ic, t: p(o.t), s: p(o.s) }), f = v.flow;
+    const flow = f.main
+      ? { main: f.main.map(st), dec: st(f.dec), sys: { pill: p(f.sys.pill), steps: f.sys.steps.map(st) }, usr: { pill: p(f.usr.pill), steps: f.usr.steps.map(st) }, end: st(f.end) }
+      : { list: f.list.map(st) };
+    return {
+      t, flow,
+      app: { intro: p(v.app.intro), apps: v.app.apps.map(a => ({ name: a.name, img: a.img, ic: a.ic, sub: p(a.sub), intro: a.intro ? p(a.intro) : "", items: a.items.map(p) })) },
+      groups: v.groups.map(g => ({ icons: g.icons, tag: p(g.tag), title: p(g.title), items: g.items.map(p) })),
+      ach: v.ach.map(a => ({ big: p(a.big), text: p(a.text) }))
+    };
   },
   // Chuyển state hiện tại thành dữ liệu đã dịch, sẵn sàng cho View
   vm() {
@@ -54,10 +132,10 @@ const Model = {
       jobs: [
         { co: "Smollan Vietnam Joint Stock Company", date: ["Tháng 6/2025 – Tháng 8/2026","Jun 2025 – Aug 2026"][i],
           role: ["Chuyên viên Business Intelligence (Dự án: Samsung)","Business Intelligence Specialist (Project: Samsung)"][i],
-          items: d.smollan[role].map(k => p(d.b[k])) },
+          visual: this.visual("smollan", i) },
         { co: "EZCON Technology Solutions Co., Ltd.", date: ["Tháng 3/2024 – Tháng 9/2024","Mar 2024 – Sep 2024"][i],
           role: ["Thực tập sinh Business Analyst (Dự án: JW Coin – Ton Meme)","Intern Business Analyst (Project: JW Coin – Ton Meme)"][i],
-          items: d.ezcon.map(p) }
+          visual: this.visual("ezcon", i) }
       ],
       edu: { school: "iSPACE College of Cybersecurity", major: ["Kỹ sư thực hành Lập trình máy tính","Practical Engineer in Computer Programming"][i], date: ["11/2021 – 05/2025","Nov 2021 – May 2025"][i],
              cert: "AWS Academy Cloud Foundations", certDate: ["Tháng 1/2024","January 2024"][i] }
