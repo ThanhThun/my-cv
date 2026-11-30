@@ -13,7 +13,7 @@ const Model = {
     langs: [["vi","Tiếng Việt","VI"],["en","English","EN"]],
     title: { ba: "Business Analyst", tester: "Manual Tester" },
     ui: {
-      hi: ["Xin chào! Tôi đang tìm cơ hội làm việc ","Have a nice day!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
+      hi: ["Xin chào! Tôi đang tìm cơ hội làm việc","Have a nice day!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
       phone: ["Điện thoại","Phone"], mail: ["E-mail","E-mail"], edu: ["Học vấn","Education"],
       city: ["TP. Hồ Chí Minh","Ho Chi Minh City"], summary: ["Tóm tắt kinh nghiệm","Professional summary"], skills: ["Kỹ năng chuyên môn","Key skills"],
       exp: ["Kinh nghiệm làm việc","Work experience"], cert: ["Chứng chỉ","Certifications"], contact: ["Liên hệ","Contact"]
