@@ -99,7 +99,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:32px 16px}
 .ach b{display:block;margin-bottom:6px;font-size:clamp(20px,2.6vw,26px);line-height:1.2;color:var(--ac)}
 .ach span{font-size:14px;color:var(--mu)}
 .s{display:none}
-@media(max-width:1240px){.f{display:none}.s{display:inline}.seg button{padding:4px 11px}}
+.f{display:none}.s{display:inline}.seg button{padding:4px 11px}
 @media(max-width:760px),(orientation:landscape) and (max-height:500px){
 .nav .in{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:6px 12px}
 .logo img{height:34px}
@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:32px 16px}
 .links a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
 .links a.on{border-bottom-color:rgba(255,255,255,.1);border-left:3px solid var(--hi);padding-left:12px}
 .mrole{display:block;padding:10px 0 8px}
-.mrole .seg{display:flex}.mrole .seg button{flex:1;padding:8px 0}
+.mrole .seg{display:flex}.mrole .seg button{flex:1;padding:8px 4px;font-size:12.5px;line-height:1.25}
 .mrole .f{display:inline}.mrole .s{display:none}
 .sec{padding:28px max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left))}
 .sum{font-size:16px;line-height:1.7}

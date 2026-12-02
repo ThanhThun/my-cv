@@ -9,9 +9,9 @@ const Model = {
     name: "Huỳnh Thanh Thuận",
     contact: { phone: "0392 258 823", email: "thanhthuan.dev@gmail.com" },
     nav: [["home","Trang chủ","Home"],["summary","Tóm tắt kinh nghiệm","Experience summary"],["skills","Kỹ năng","Skills"],["exp","Kinh nghiệm","Experience"],["edu","Học vấn","Education"],["contact","Liên hệ","Contact"]],
-    roles: [["ba","Business Analyst","BA"],["tester","Manual Tester","Tester"]],
+    roles: [["ba","Business Analyst","BA"],["tester","Manual Tester","Tester"],["it","IT Product Support","IT"]],
     langs: [["vi","Tiếng Việt","VI"],["en","English","EN"]],
-    title: { ba: "Business Analyst", tester: "Manual Tester" },
+    title: { ba: "Business Analyst", tester: "Manual Tester", it: "IT Product Support" },
     ui: {
       hi: ["Xin chào!","Hi!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
       phone: ["Điện thoại","Phone"], mail: ["E-mail","E-mail"], edu: ["Học vấn","Education"],
@@ -22,11 +22,14 @@ const Model = {
       ba: ["Trainee & Business Intelligence với 1 năm kinh nghiệm UAT, phân tích lỗi và báo cáo dữ liệu trên ứng dụng field-force của Samsung (2.000+ người dùng) tại Smollan Vietnam. Là cầu nối giữa người dùng cuối và đội phát triển offshore tại Ấn Độ, phân loại 20 vấn đề mỗi tuần, bổ sung test case cho các bản phát hành mới, dùng SQL Server và Excel để kiểm tra độ chính xác dữ liệu và báo cáo tỷ lệ lỗi.",
            "Trainee & Business Intelligence with 1 year of experience in UAT, defect analysis, and data reporting on Samsung’s field-force application (2,000+ users) at Smollan Vietnam. Acts as the link between end users and an offshore development team in India, triages 20 issues weekly, adds test cases for new releases, and uses SQL Server and Excel to verify data accuracy and report error rates."],
       tester: ["Tester entry-level với hơn 1 năm kinh nghiệm UAT và báo cáo lỗi trên ứng dụng field-force của dự án Samsung tại Smollan Vietnam (2.000+ người dùng). Tái hiện và ghi nhận lỗi cho đội phát triển offshore tại Ấn Độ, viết test case cho các bản phát hành tính năng mới, dùng SQL Server để kiểm tra độ chính xác dữ liệu. Đang tìm vị trí Intern Tester để phát triển theo hướng QA bài bản.",
-           "Entry-level tester with 1+ year of hands-on UAT and defect reporting experience on a field-force application for the Samsung project at Smollan Vietnam, used by 2,000+ users. Reproduced and documented defects for an offshore development team in India, wrote test cases for new feature releases, and used SQL Server to verify data accuracy. Seeking an Intern Tester role to grow into structured QA practice."]
+           "Entry-level tester with 1+ year of hands-on UAT and defect reporting experience on a field-force application for the Samsung project at Smollan Vietnam, used by 2,000+ users. Reproduced and documented defects for an offshore development team in India, wrote test cases for new feature releases, and used SQL Server to verify data accuracy. Seeking an Intern Tester role to grow into structured QA practice."],
+      it: ["Tôi có hơn 1 năm kinh nghiệm hỗ trợ hơn 2.000 nhân viên thị trường trong dự án Samsung. Xử lý hơn 20 ticket ứng dụng mỗi tuần và biên soạn tài liệu hướng dẫn để hạn chế lỗi lặp lại. Có kỹ năng kiểm thử và tái hiện lỗi cho các đội phát triển quốc tế, hỗ trợ Windows và Microsoft 365, xử lý dữ liệu bằng SQL Server và Excel. Mong muốn được đóng góp cho đội ngũ của quý công ty.",
+           "I have 1+ year of experience supporting 2,000+ field staff on the Samsung project. Resolved 20+ weekly app tickets and built user guides to minimize recurring issues. Skilled in bug testing/reproduction for global dev teams, Windows/Microsoft 365 support, and data handling with SQL Server and Excel. Eager to contribute to your team."]
     },
     skills: {
       ba: [["Testing",["UAT","Test Case Design","Root Cause Analysis","Stakeholder Communication"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["MS & Google Tools","Git","Postman","FileZilla (FTP)"]]],
-      tester: [["Testing",["UAT","Test Case Design","Defect Reproduction","Bug Triage"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["Google Sheets","Google Calendar","FileZilla (FTP)"]]]
+      tester: [["Testing",["UAT","Test Case Design","Defect Reproduction","Bug Triage"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["Google Sheets","Google Calendar","FileZilla (FTP)"]]],
+      it: [["Testing",["UAT","Test Case Design","Root Cause Analysis","Stakeholder Communication"]],["Data",["SQL Server","Excel (PivotTables)","Data Validation"]],["Tools",["MS & Google Tools","Git","Postman","FileZilla (FTP)"]]]
     },
     // "Luồng công việc trực quan" cho từng công ty (Application / Workflows / Technical Skills / Achievements)
     vx: {
