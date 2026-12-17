@@ -110,8 +110,9 @@ const Model = {
     }
   },
   // Dữ liệu "luồng công việc trực quan" đã dịch theo ngôn ngữ hiện tại
-  visual(key, i) {
-    const v = this.data.vx[key], p = a => a[i], t = {};
+  visual(key, i, role) {
+    // Ưu tiên nội dung riêng của vai trò (js/content-<role>.js), nếu không có thì dùng mặc định
+    const rc = (window.ROLE_CONTENT || {})[role] || {}, v = (rc.vx && rc.vx[key]) || this.data.vx[key], p = a => a[i], t = {};
     for (const k in v.t) t[k] = p(v.t[k]);
     const st = o => ({ ic: o.ic, t: p(o.t), s: p(o.s) }), f = v.flow;
     const flow = f.main
@@ -131,14 +132,14 @@ const Model = {
     return {
       role, lang, ui, name: d.name, contact: d.contact, photo: this.photo,
       nav: d.nav.map(n => [n[0], n[1 + i]]), roles: d.roles, langs: d.langs,
-      title: d.title[role], sum: p(d.sum[role]), skills: d.skills[role],
+      title: d.title[role], sum: p(((window.ROLE_CONTENT || {})[role] || {}).sum || d.sum[role]), skills: d.skills[role],
       jobs: [
         { co: "Smollan Vietnam Joint Stock Company", date: ["Tháng 6/2025 – Tháng 8/2026","Jun 2025 – Aug 2026"][i],
           role: ["Chuyên viên Business Intelligence (Dự án: Samsung)","Business Intelligence Specialist (Project: Samsung)"][i],
-          visual: this.visual("smollan", i) },
+          visual: this.visual("smollan", i, role) },
         { co: "EZCON Technology Solutions Co., Ltd.", date: ["Tháng 3/2024 – Tháng 9/2024","Mar 2024 – Sep 2024"][i],
           role: ["Thực tập sinh Business Analyst (Dự án: JW Coin – Ton Meme)","Intern Business Analyst (Project: JW Coin – Ton Meme)"][i],
-          visual: this.visual("ezcon", i) }
+          visual: this.visual("ezcon", i, role) }
       ],
       edu: { school: "iSPACE College of Cybersecurity", major: ["Kỹ sư thực hành Lập trình máy tính","Practical Engineer in Computer Programming"][i], date: ["11/2021 – 05/2025","Nov 2021 – May 2025"][i],
              cert: "AWS Academy Cloud Foundations", certDate: ["Tháng 1/2024","January 2024"][i] }
