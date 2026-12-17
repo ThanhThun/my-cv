@@ -2,7 +2,7 @@
 const Controller = {
   parse() {
     const h = location.hash.slice(1).split("-"), s = {};
-    if (!CONFIG.lockRole && (h[0] === "ba" || h[0] === "tester")) s.role = h[0];
+    if (!CONFIG.lockRole && Object.prototype.hasOwnProperty.call(Model.data.title, h[0])) s.role = h[0];
     if (h[1] === "vi" || h[1] === "en") s.lang = h[1];
     return s;
   },
