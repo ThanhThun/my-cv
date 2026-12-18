@@ -16,7 +16,9 @@ const Model = {
       hi: ["Xin chào!","Hi!"], name: ["Họ tên","Name"], pos: ["Vị trí","Position"], loc: ["Nơi ở","Location"],
       phone: ["Điện thoại","Phone"], mail: ["E-mail","E-mail"], edu: ["Học vấn","Education"],
       city: ["TP. Hồ Chí Minh","Ho Chi Minh City"], summary: ["Tóm tắt kinh nghiệm","Experience summary"], skills: ["Kỹ năng chính","Key skills"],
-      exp: ["Kinh nghiệm làm việc","Work experience"], cert: ["Chứng chỉ","Certifications"], contact: ["Liên hệ","Contact"]
+      softSkills: ["Kỹ năng mềm","Soft skills"], exp: ["Kinh nghiệm làm việc","Work experience"],
+      projects: ["Dự án cá nhân","Personal Project"], openProject: ["Mở dự án thực tế","Open live project"],
+      cert: ["Chứng chỉ","Certifications"], seeMore: ["Xem thêm","See more"], languages: ["Ngôn ngữ","Languages"], contact: ["Liên hệ","Contact"]
     },
     sum: {
       ba: ["Trainee & Business Intelligence với 1 năm kinh nghiệm UAT, phân tích lỗi và báo cáo dữ liệu trên ứng dụng field-force của Samsung (2.000+ người dùng) tại Smollan Vietnam. Là cầu nối giữa người dùng cuối và đội phát triển offshore tại Ấn Độ, phân loại 20 vấn đề mỗi tuần, bổ sung test case cho các bản phát hành mới, dùng SQL Server và Excel để kiểm tra độ chính xác dữ liệu và báo cáo tỷ lệ lỗi.",
@@ -128,21 +130,44 @@ const Model = {
   // Chuyển state hiện tại thành dữ liệu đã dịch, sẵn sàng cho View
   vm() {
     const { role, lang } = this.state, d = this.data, i = lang === "vi" ? 0 : 1, p = a => a[i];
+    const rc = (window.ROLE_CONTENT || {})[role] || {}, jr = rc.jobRoles || {};
     const ui = {}; for (const k in d.ui) ui[k] = p(d.ui[k]);
+    const projects = (rc.projects || []).map(pj => ({
+      co: p(pj.co), date: p(pj.date), role: p(pj.role), url: pj.url || "",
+      visual: pj.visualKey ? this.visual(pj.visualKey, i, role) : null,
+      items: (pj.items || []).map(p)
+    }));
+    const nav = d.nav.map(n => [n[0], n[1 + i]]);
+    if (projects.length) {
+      const idx = nav.findIndex(n => n[0] === "exp");
+      nav.splice(idx >= 0 ? idx + 1 : nav.length, 0, ["projects", ui.projects]);
+    }
+    const skillsAfterExp = !!rc.skillsAfterExp;
+    if (skillsAfterExp) {
+      const si = nav.findIndex(n => n[0] === "skills");
+      if (si >= 0) {
+        const [skNav] = nav.splice(si, 1);
+        const after = nav.findIndex(n => n[0] === (projects.length ? "projects" : "exp"));
+        nav.splice(after >= 0 ? after + 1 : nav.length, 0, skNav);
+      }
+    }
     return {
       role, lang, ui, name: d.name, contact: d.contact, photo: this.photo,
-      nav: d.nav.map(n => [n[0], n[1 + i]]), roles: d.roles, langs: d.langs,
-      title: d.title[role], sum: p(((window.ROLE_CONTENT || {})[role] || {}).sum || d.sum[role]), skills: d.skills[role],
+      nav, roles: d.roles, langs: d.langs, skillsAfterExp,
+      title: d.title[role], sum: p(rc.sum || d.sum[role]), skills: rc.skills || d.skills[role],
+      softSkills: (rc.softSkills || []).map(s => ({ title: p(s.title), desc: p(s.desc) })),
+      projects,
       jobs: [
         { co: "Smollan Vietnam Joint Stock Company", date: ["Tháng 6/2025 – Tháng 8/2026","Jun 2025 – Aug 2026"][i],
-          role: ["Chuyên viên Business Intelligence (Dự án: Samsung)","Business Intelligence Specialist (Project: Samsung)"][i],
+          role: p(jr.smollan || ["Chuyên viên Business Intelligence (Dự án: Samsung)","Business Intelligence Specialist (Project: Samsung)"]),
           visual: this.visual("smollan", i, role) },
         { co: "EZCON Technology Solutions Co., Ltd.", date: ["Tháng 3/2024 – Tháng 9/2024","Mar 2024 – Sep 2024"][i],
-          role: ["Thực tập sinh Business Analyst (Dự án: JW Coin – Ton Meme)","Intern Business Analyst (Project: JW Coin – Ton Meme)"][i],
+          role: p(jr.ezcon || ["Thực tập sinh Business Analyst (Dự án: JW Coin – Ton Meme)","Intern Business Analyst (Project: JW Coin – Ton Meme)"]),
           visual: this.visual("ezcon", i, role) }
       ],
       edu: { school: "iSPACE College of Cybersecurity", major: ["Kỹ sư thực hành Lập trình máy tính","Practical Engineer in Computer Programming"][i], date: ["11/2021 – 05/2025","Nov 2021 – May 2025"][i],
-             cert: "AWS Academy Cloud Foundations", certDate: ["Tháng 1/2024","January 2024"][i] }
+             cert: "AWS Academy Cloud Foundations", certDate: ["Tháng 1/2024","January 2024"][i], certUrl: rc.certUrl || "" },
+      languages: (rc.languages || []).map(l => ({ name: p(l.name), level: p(l.level) }))
     };
   }
 };

@@ -36,6 +36,12 @@ const View = {
       '<div class="tg">' + (CONFIG.lockRole ? "" : this.seg(m.roles, m.role, "role", "dsk")) + this.seg(m.langs, m.lang, "lang") + "</div>" +
       '<button class="burger" data-menu="1" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>';
     const row = (k, v) => `<div class="rw"><b>${k}</b><span>${v}</span></div>`;
+    const sk = `<section class="sec" id="skills"><h2>${u.skills}</h2><div class="sk">` +
+      m.skills.map(g => `<div><b>${g[0]}</b>` + g[1].map(s => `<span class="chip">${s}</span>`).join("") + "</div>").join("") + "</div>" +
+      (m.softSkills && m.softSkills.length
+        ? `<div class="sub-box"><h3>${u.softSkills}</h3><ul class="soft-sk">` +
+          m.softSkills.map(s => `<li><b>${s.title}:</b> ${s.desc}</li>`).join("") + "</ul></div>"
+        : "") + "</section>";
     this.$("#app").innerHTML =
       '<section class="hero" id="home">' + (ok ? `<img class="bg" alt="" src="${m.photo}">` : "") +
       '<div class="panel"><div><span class="hi">' + u.hi + '</span><div class="rl">' + m.title + "</div>" +
@@ -44,13 +50,25 @@ const View = {
       row(u.mail, `<a href="mailto:${c.email}">${c.email}</a>`) + row(u.edu, m.edu.school) + "</div>" +
       '<div class="ph">' + (ok ? `<img alt="${m.name}" src="${m.photo}">` : '<div class="ph0">TT</div>') + "</div></div></section>" +
       `<section class="sec" id="summary"><h2>${u.summary}</h2><p class="sum">${m.sum}</p></section>` +
-      `<section class="sec" id="skills"><h2>${u.skills}</h2><div class="sk">` +
-        m.skills.map(g => `<div><b>${g[0]}</b>` + g[1].map(s => `<span class="chip">${s}</span>`).join("") + "</div>").join("") + "</div></section>" +
+      (m.skillsAfterExp ? "" : sk) +
       `<section class="sec" id="exp"><h2>${u.exp}</h2>` +
         m.jobs.map(j => `<div class="job"><div class="jh"><b>${j.co}</b><span>${j.date}</span></div><div class="jr">${j.role}</div>` +
           (j.visual ? this.visual(j.visual) : "<ul>" + (j.items || []).map(t => `<li>${t}</li>`).join("") + "</ul>") + "</div>").join("") + "</section>" +
+      (m.projects && m.projects.length
+        ? `<section class="sec" id="projects"><h2>${u.projects}</h2>` +
+          m.projects.map(j => `<div class="job"><div class="jh"><b>${j.co}</b><span>${j.date}</span></div><div class="jr">${j.role}</div>` +
+            (j.url ? `<div class="pj-bar"><a class="pj-btn" href="${j.url}" target="_blank" rel="noopener noreferrer">${this.svg("globe")}<span>${u.openProject} ↗</span></a><a class="pj-url" href="${j.url}" target="_blank" rel="noopener noreferrer">${j.url}</a></div>` : "") +
+            (j.visual ? this.visual(j.visual) : "<ul>" + (j.items || []).map(t => `<li>${t}</li>`).join("") + "</ul>") + "</div>").join("") + "</section>"
+        : "") +
+      (m.skillsAfterExp ? sk : "") +
       `<section class="sec" id="edu"><h2>${u.edu}</h2><div class="ed"><div><b>${m.edu.school}</b><br>${m.edu.major}</div><span>${m.edu.date}</span></div>` +
-        `<div class="ed"><div><b>${u.cert}</b><br>${m.edu.cert}</div><span>${m.edu.certDate}</span></div></section>` +
+        `<div class="ed"><div><b>${u.cert}</b><br>${m.edu.cert}` +
+        (m.edu.certUrl ? ` – <a class="ext-link" href="${m.edu.certUrl}" target="_blank" rel="noopener noreferrer">${u.seeMore} ↗</a>` : "") +
+        `</div><span>${m.edu.certDate}</span></div>` +
+        (m.languages && m.languages.length
+          ? `<div class="sub-box"><h3>${u.languages}</h3><div class="lang-list">` +
+            m.languages.map(l => `<div class="lang-item"><b>${l.name}</b><span>${l.level}</span></div>`).join("") + "</div></div>"
+          : "") + "</section>" +
       `<section class="sec" id="contact"><h2>${u.contact}</h2><a class="cb" href="mailto:${c.email}">${c.email}</a><a class="cb" href="tel:${c.phone.replace(/ /g, "")}">${c.phone}</a></section>` +
       `<footer>© 2026 ${m.name}</footer>`;
   },
@@ -87,7 +105,7 @@ const View = {
   highlight(id) {
     document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.dataset.go === id));
     const bar = this.$(".links"), on = this.$(".links a.on");
-    if (bar && on) {
+    if (bar && on && bar.scrollWidth > bar.clientWidth + 1) {
       const r = on.getBoundingClientRect(), b = bar.getBoundingClientRect();
       bar.scrollTo({ left: bar.scrollLeft + r.left - b.left - b.width / 2 + r.width / 2, behavior: "smooth" });
     }
