@@ -3,8 +3,8 @@
 (window.ROLE_CONTENT = window.ROLE_CONTENT || {}).ba = {
   skillsAfterExp: true,
   sum: [
-    "Business Intelligence với hơn 1 năm kinh nghiệm trong các dự án phần mềm, bao gồm 14 tháng hỗ trợ ứng dụng field-force bán hàng được sử dụng bởi hơn 2.000 người dùng tại cửa hàng cho dự án Samsung tại Smollan Vietnam. Có kinh nghiệm chuyển hóa vấn đề và phản hồi của người dùng thành yêu cầu rõ ràng, viết acceptance criteria và UAT test cases, kiểm tra dữ liệu bằng SQL, đồng thời làm việc với đội phát triển offshore để giải quyết các vấn đề của ứng dụng. Thoải mái làm việc với cả đội kỹ thuật lẫn người dùng nghiệp vụ phi kỹ thuật. Mong muốn ứng tuyển vị trí BA cho sản phẩm CRM / B2B để phát triển về phân tích yêu cầu và quản lý backlog.",
-    "Business Intelligence with 1+ year of experience in software projects, including 14 months supporting a sales field-force app used by 2,000+ in-store users for the Samsung project at Smollan Vietnam. Experienced in turning user issues and feedback into clear requirements, writing acceptance criteria and UAT test cases, validating data with SQL, and working with an offshore development team to resolve issues with the application. Comfortable working with both technical teams and non-technical business users. Seeking a BA role in CRM / B2B products to grow in requirements analysis and backlog management."
+    "Business Intelligence với ~2 năm trong các dự án phần mềm, bao gồm 14 tháng hỗ trợ ứng dụng field-force bán hàng được sử dụng bởi hơn 2.000 người dùng tại cửa hàng (dự án Samsung, Smollan Vietnam). Có kinh nghiệm chuyển hóa vấn đề và phản hồi của người dùng thành yêu cầu rõ ràng, viết acceptance criteria và UAT test cases, kiểm tra dữ liệu bằng SQL, đồng thời làm việc với đội phát triển offshore để giải quyết các vấn đề của ứng dụng. Thoải mái làm việc với cả đội kỹ thuật lẫn người dùng nghiệp vụ phi kỹ thuật. Mong muốn ứng tuyển vị trí BA cho sản phẩm CRM / B2B để phát triển về phân tích yêu cầu và quản lý backlog.",
+    "Business Intelligence with ~2 years in software projects, including 14 months supporting a sales field-force app used by 2,000+ in-store users (Samsung project, Smollan Vietnam). Experienced in turning user issues and feedback into clear requirements, writing acceptance criteria and UAT test cases, validating data with SQL, and working with an offshore development team to resolve issues with the application. Comfortable working with both technical teams and non-technical business users. Seeking a BA role in CRM / B2B products to grow in requirements analysis and backlog management."
   ],
   jobRoles: {
     smollan: [
@@ -17,10 +17,11 @@
     ]
   },
   skills: [
-    ["Testing & Quality", ["UAT", "Test Case Design", "Root Cause Analysis", "Defect Reporting", "ERD", "Sequence Diagram"]],
+    ["Testing & Quality", ["UAT", "Test Case Design", "Root Cause Analysis", "Defect Reporting"]],
     ["Data", ["SQL Server", "Excel", "Data Validation"]],
-    ["Tools", ["Figma & Draw.io", "MS & Google Tools", "Git & Postman", "FileZilla (FTP)"]],
-    ["Communication", ["Stakeholder Communication", "User Training", "User Manuals"]]
+    ["Tools", ["Figma & Draw.io", "Git & Postman", "FileZilla (FTP)", "MS & Google Tools"]],
+    ["Communication", ["Stakeholder Communication", "User Training", "User Manuals"]],
+    ["Modeling & Documentation", ["ERD", "Sequence Diagram"]]
   ],
   softSkills: [
     {
@@ -41,19 +42,19 @@
     },
     {
       title: ["Trung thực nghề nghiệp & ranh giới rõ ràng", "Professional honesty & boundaries"],
-      desc: ["Giữ chính xác chức danh/công cụ sử dụng và phản biện các giả định thiếu cơ sở.", "Keeping titles/tools accurate and pushing back on weak assumptions."]
+      desc: ["Phản biện các yêu cầu chưa rõ ràng dựa trên dữ liệu.", "Challenging unclear requirements with data."]
     }
   ],
   certUrl: "https://www.credly.com/badges/1cc78954-1ad5-46c9-87f3-1d5f6979413e/print",
   languages: [
     { name: ["Tiếng Việt", "Vietnamese"], level: ["Bản ngữ", "Native"] },
-    { name: ["Tiếng Anh", "English"], level: ["Đang học – mục tiêu TOEIC 750", "In progress TOEIC target 750"] },
-    { name: ["Tiếng Nhật", "Japanese"], level: ["Dự kiến JLPT N3 – cuối năm 2027", "JLPT Planning N3 - end of 2027"] }
+    { name: ["Tiếng Anh", "English"], level: ["Trung cấp – đọc tài liệu kỹ thuật, làm việc hằng ngày với đội Ấn Độ", "Intermediate - reading/technical docs, working with India team daily"] },
+    { name: ["Tiếng Nhật", "Japanese"], level: ["Cơ bản (mục tiêu JLPT N3 vào năm 2027)", "Beginner (Targeting JLPT N3 by 2027)"] }
   ],
   projects: [
     {
       co: ["Web-app-Attendance", "Web-app-Attendance"],
-      date: ["12/2026 (Đang phát triển)", "12/2026 (In development)"],
+      date: ["12/2026 – Hiện tại (Đang phát triển)", "Dec 2026 – Present (In development)"],
       role: ["CRM – Lead & Customer Visit Management (self-initiated case study)", "CRM – Lead & Customer Visit Management (self-initiated case study)"],
       url: "https://my-ba-project.vercel.app/",
       visualKey: "baProject"
@@ -93,8 +94,8 @@
         { icons: ["headset"], tag: ["Phân tích & Vận hành","Triage & Operations"], title: ["Phân tích sự cố & Cải tiến","Issue Analysis & Improvements"], items: [
           ["Phân tích khoảng 20 ticket mỗi tuần từ người dùng tại cửa hàng, tách lỗi thao tác người dùng khỏi lỗi hệ thống và xác định nguyên nhân gốc trước khi chuyển tiếp.",
            "Analyze ~20 tickets per week from in-store users, separating user operation errors from system bugs and identifying root causes before escalation."],
-          ["Chuyển phản hồi lặp lại của người dùng thành đề xuất cải tiến, chuẩn bị bộ câu hỏi task, phối hợp cập nhật với dev, kiểm thử thay đổi và thông báo người dùng cập nhật.",
-           "Turn recurring user feedback into improvement proposals, prepare task question sets, coordinate dev updates, test changes, and notify users to update."],
+          ["Chuyển phản hồi lặp lại của người dùng thành đề xuất cải tiến, chuẩn bị câu hỏi làm rõ cho đội dev, phối hợp cập nhật với dev, kiểm thử thay đổi và thông báo người dùng cập nhật.",
+           "Turn recurring user feedback into improvement proposals, prepare clarification questions for the dev team, coordinate dev updates, test changes, and notify users to update."],
           ["Làm cầu nối giữa người dùng nghiệp vụ và lập trình viên: làm rõ yêu cầu, edge cases và business rules trong quá trình điều tra sự cố.",
            "Act as the bridge between business users and developers: clarify requirements, edge cases and business rules during investigation."]] },
         { icons: ["shield"], tag: ["UAT · Google Sheets","UAT · Google Sheets"], title: ["UAT & Ghi nhận lỗi","UAT & Defect Reporting"], items: [
